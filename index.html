@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MOSAIC — Multimodal Open-Science AI-powered Integrative Computation</title>
+  <meta name="description"
+    content="MOSAIC is the first open-science platform uniting behavioral data, subjective experience, and multimodal physiological signals to advance research in psychiatry, neuroscience, and behavioral health.">
+  <meta name="keywords"
+    content="MOSAIC, multimodal data, neuroscience, psychiatry, EEG, AI, open-science, University of Zurich">
+  <meta property="og:title" content="MOSAIC — Unifying Body, Brain & Experience">
+  <meta property="og:description"
+    content="The first open-science platform for multimodal human-data research. Advancing psychiatry, neuroscience, and behavioral health through AI-powered integrative computation.">
+  <meta property="og:type" content="website">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="assets/icons/dna.png">
+</head>
+
+<body>
+  <!-- SVG Icon Sprite -->
+  <svg style="display:none;">
+    <symbol id="icon-warning" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" /><line x1="12" y1="9" x2="12" y2="13" /><line x1="12" y1="17" x2="12.01" y2="17" />
+    </symbol>
+    <symbol id="icon-discovery" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="10" /><path d="M12 2a10 10 0 0 1 10 10" /><path d="M12 12L19 19" />
+    </symbol>
+    <symbol id="icon-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" /><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+    </symbol>
+    <symbol id="icon-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="10" /><line x1="2" y1="12" x2="22" y2="12" /><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+    </symbol>
+    <symbol id="icon-bolt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+    </symbol>
+    <symbol id="icon-shield-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+    </symbol>
+    <symbol id="icon-ingest" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><polyline points="17 8 12 3 7 8" /><line x1="12" y1="3" x2="12" y2="15" />
+    </symbol>
+    <symbol id="icon-sync" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="23 4 23 10 17 10" /><polyline points="1 20 1 14 7 14" /><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15" />
+    </symbol>
+    <symbol id="icon-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M21.21 15.89A10 10 0 1 1 8 2.83" /><path d="M22 12A10 10 0 0 0 12 2v10z" />
+    </symbol>
+    <symbol id="icon-microscope" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M6 18h8" /><path d="M3 22h18" /><path d="M14 22a7 7 0 1 0 0-14h-1" /><path d="M9 14h2" /><path d="M9 12a2 2 0 1 1-4 0V6a2 2 0 1 1 4 0v6Z" /><path d="M12 6V3a1 1 0 0 0-1-1H9a1 1 0 0 0-1 1v3" />
+    </symbol>
+    <symbol id="icon-lightbulb" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A5 5 0 0 0 8 8c0 1.3.5 2.6 1.5 3.5.8.8 1.3 1.5 1.5 2.5" /><path d="M9 18h6" /><path d="M10 22h4" />
+    </symbol>
+    <symbol id="icon-hospital" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="3" y="10" width="18" height="12" rx="2" /><path d="M7 10V6a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v4" /><path d="M10 14h4" /><path d="M12 12v4" />
+    </symbol>
+    <symbol id="icon-stethoscope" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4.8 2.3A.3.3 0 1 0 5 2H4a2 2 0 0 0-2 2v12a6 6 0 0 0 6 6 6 6 0 0 0 6-6V4a2 2 0 0 0-2-2h-1a.3.3 0 1 0 .2.3" /><path d="M8 15a2.5 2.5 0 0 0 5 0" /><circle cx="18" cy="19" r="3" /><path d="M21 19v-9a3 3 0 0 0-6 0v2" />
+    </symbol>
+    <symbol id="icon-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" /><polyline points="22,6 12,13 2,6" />
+    </symbol>
+    <symbol id="icon-institution" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="3 7 12 2 21 7" /><polyline points="3 22 21 22" /><polyline points="5 22 5 7" /><polyline points="19 22 19 7" /><polyline points="9 22 9 11" /><polyline points="15 22 15 11" />
+    </symbol>
+    <symbol id="logo-hex" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M50 10 L85 30 L85 70 L50 90 L15 70 L15 30 Z" />
+      <path d="M50 10 L50 50 L85 70 M50 50 L15 70" stroke-opacity="0.5" />
+      <circle cx="50" cy="50" r="15" stroke-dasharray="6 4"/>
+    </symbol>
+  </svg>
+
+  <!-- ============================================
+       NAVIGATION
+       ============================================ -->
+  <nav id="navbar" class="navbar">
+    <div class="container">
+      <a href="#hero" class="nav-logo">
+        <div class="logo-icon">
+          <svg><use href="#logo-hex"></use></svg>
+        </div>
+        MOSAIC
+      </a>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#vision">Vision</a></li>
+        <li><a href="#challenge">Why MOSAIC</a></li>
+        <li><a href="#features">Platform</a></li>
+        <li><a href="#data-flow">How It Works</a></li>
+        <li><a href="#team">Team</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li class="mobile-only"><a href="#" class="nav-cta" data-modal="platform">Launch Platform →</a></li>
+      </ul>
+      <a href="#" class="nav-cta desktop-cta" data-modal="platform">Launch Platform →</a>
+      <button class="nav-hamburger" id="nav-hamburger" aria-label="Toggle navigation">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ============================================
+       HERO SECTION
+       ============================================ -->
+  <section id="hero" class="hero">
+    <div id="scroll-animation-container" class="scroll-anim-layer">
+      <!-- Animated Segments will be injected/controlled here -->
+      <div class="anim-segment brain-segment">
+        <label>Brain Connectivity</label>
+        <div class="segment-graphic"></div>
+      </div>
+      <div class="anim-segment face-segment">
+        <label>Affective Computing</label>
+        <div class="segment-graphic"></div>
+      </div>
+      <div class="anim-segment data-segment">
+        <label>Multimodal Stream</label>
+        <div class="segment-graphic"></div>
+      </div>
+      <div class="anim-segment behavior-segment">
+        <label>Behavioral Dynamics</label>
+        <div class="segment-graphic"></div>
+      </div>
+    </div>
+    <div class="hero-overlay"></div>
+
+    <div class="hero-content">
+      <div class="hero-badge">
+        <div class="pulse-dot"></div>
+        <span>Open-Science Platform · University of Zurich</span>
+      </div>
+
+      <h1>
+        Unifying Body, Brain
+        <span class="line-break">&amp; <span class="gradient-text">Experience</span></span>
+      </h1>
+
+      <p class="hero-subtitle">
+        The first AI-powered open-science platform that integrates multimodal physiological signals, behavioral data,
+        and subjective experience — making the complex interplay of the human system finally
+        <strong>measurable</strong> and <strong>understandable</strong>.
+      </p>
+
+      <div class="hero-actions">
+        <a href="#features" class="btn-primary">
+          Explore the Platform
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M7 17l9.2-9.2M17 17V7H7" />
+          </svg>
+        </a>
+        <a href="#vision" class="btn-secondary">
+          Our Vision
+        </a>
+      </div>
+    </div>
+
+    <div class="hero-scroll-indicator">
+      <div class="mouse"></div>
+      <span>Scroll to explore</span>
+    </div>
+  </section>
+
+  <!-- ============================================
+       VISION SECTION
+       ============================================ -->
+  <section id="vision" class="vision">
+    <div class="vision-bg-graphic"></div>
+    <div class="container">
+      <div class="vision-grid">
+        <div class="vision-text reveal">
+          <div class="section-tag">
+            <span class="mono-label">Our Vision</span>
+          </div>
+          <h2>Pioneering the Future of <span class="gradient-text">Human-Data Science</span></h2>
+          <p>
+            Today, multimodal human-data research is fragmented. Each study requires manual, costly alignment of
+            biosignals, video, and verbal reports — often taking <strong>months</strong> and <strong>hundreds of
+              thousands of dollars</strong> to process.
+          </p>
+          <p>
+            MOSAIC creates a unified infrastructure for human-centered AI. We make the complex interplay between body,
+            brain, behavior, and experience measurable and understandable — advancing fields from mental-health
+            diagnostics and neurotechnology to consciousness research.
+          </p>
+        </div>
+
+        <div class="vision-stats reveal reveal-delay-2">
+          <div class="stat-card">
+            <div class="stat-number" data-count="6" data-suffix="+">0</div>
+            <div class="stat-label">Modalities Integrated</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number" data-count="100" data-suffix="x">0</div>
+            <div class="stat-label">Faster Processing</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number" data-count="10" data-suffix="+">0</div>
+            <div class="stat-label">Partner Institutions</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number" data-count="4">0</div>
+            <div class="stat-label">Research Domains</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       CHALLENGE & OPPORTUNITY
+       ============================================ -->
+  <section id="challenge" class="challenge">
+    <div class="container">
+      <div class="challenge-grid">
+        <div class="challenge-panel problem reveal">
+          <div class="panel-icon glass-icon">
+            <svg class="custom-icon"><use href="#icon-warning"></use></svg>
+          </div>
+          <div class="section-tag">
+            <span class="mono-label">The Challenge</span>
+          </div>
+          <h3>Fragmented Research, Siloed Data</h3>
+          <p>
+            Multimodal human-data research remains fragmented across disciplines, tools, and institutions. Aligning EEG,
+            heart-rate variability, eye tracking, speech, facial expressions, and subjective reports requires months of
+            manual work per study — limiting reproducibility, scalability, and innovation across fields that depend on
+            understanding mind-body dynamics.
+          </p>
+        </div>
+
+        <div class="challenge-panel solution reveal reveal-delay-2">
+          <div class="panel-icon glass-icon">
+            <svg class="custom-icon"><use href="#icon-discovery"></use></svg>
+          </div>
+          <div class="section-tag">
+            <span class="mono-label">The Opportunity</span>
+          </div>
+          <h3>One Platform, Infinite Discovery</h3>
+          <p>
+            MOSAIC develops an ethical, AI-powered framework that automates cross-modal data synchronization and pattern
+            discovery. By translating advanced techniques from engineering and AI into open, accessible tools, MOSAIC
+            makes world-class multimodal analysis available to researchers and clinicians worldwide — accelerating
+            breakthrough discovery.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       PLATFORM FEATURES
+       ============================================ -->
+  <section id="features" class="features">
+    <div class="container">
+      <div class="features-header reveal">
+        <div class="section-tag">
+          <span class="mono-label">Platform Capabilities</span>
+        </div>
+        <h2>A Complete <span class="gradient-text">Research Infrastructure</span></h2>
+        <p>Five core capabilities that transform how human data are processed, interpreted, and shared.</p>
+      </div>
+
+      <div class="features-grid">
+        <div class="feature-card reveal reveal-delay-1">
+          <div class="feature-icon glass-icon">
+            <svg class="custom-icon"><use href="#icon-link"></use></svg>
+          </div>
+          <h3>Cross-Modal Alignment Engine</h3>
+          <p>Automatically synchronize EEG, fNIRS, HRV, facial analysis, posture tracking, and speech data with
+            subjective reports and custom labels — in real time.</p>
+          <div class="feature-tag">EEG · fNIRS · HRV · Video · Speech</div>
+        </div>
+
+        <div class="feature-card reveal reveal-delay-2">
+          <div class="feature-icon glass-icon">
+            <img src="assets/icons/robot.png" alt="AI Discovery" class="custom-icon">
+          </div>
+          <h3>AI Annotation & Discovery</h3>
+          <p>AI-powered tools that reveal hidden physiological-experiential relationships, automatically annotate
+            patterns, and surface novel cross-modal correlations.</p>
+          <div class="feature-tag">Machine Learning · Pattern Discovery</div>
+        </div>
+
+        <div class="feature-card reveal reveal-delay-3">
+          <div class="feature-icon glass-icon">
+            <img src="assets/icons/dna.png" alt="Multimodal AI" class="custom-icon">
+          </div>
+          <h3>Multimodal AI Models</h3>
+          <p>Train and deploy AI models of the human body and mind — advancing the fields of AI health, consciousness
+            research, and computational psychiatry.</p>
+          <div class="feature-tag">Deep Learning · Multimodal</div>
+        </div>
+
+        <div class="feature-card reveal reveal-delay-4">
+          <div class="feature-icon glass-icon">
+            <svg class="custom-icon"><use href="#icon-globe"></use></svg>
+          </div>
+          <h3>Open-Science Repository</h3>
+          <p>A responsible, FAIR-compliant data sharing ecosystem that enables cumulative learning across institutions,
+            cultures, and research paradigms.</p>
+          <div class="feature-tag">FAIR Data · Open Access</div>
+        </div>
+
+        <div class="feature-card reveal reveal-delay-5">
+          <div class="feature-icon glass-icon">
+            <svg class="custom-icon"><use href="#icon-bolt"></use></svg>
+          </div>
+          <h3>Scalable APIs & Integration</h3>
+          <p>Cloud-native architecture with APIs for seamless integration with existing research workflows, clinical
+            systems, and commercial applications.</p>
+          <div class="feature-tag">REST API · Cloud-Native</div>
+        </div>
+
+        <div class="feature-card reveal reveal-delay-5">
+          <div class="feature-icon glass-icon">
+            <svg class="custom-icon"><use href="#icon-shield-svg"></use></svg>
+          </div>
+          <h3>Ethical AI Framework</h3>
+          <p>Built-in privacy-preserving techniques, ethical data governance, and transparent AI decision-making —
+            ensuring trust at every layer of the platform.</p>
+          <div class="feature-tag">Privacy · Ethics · Governance</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       DATA FLOW / HOW IT WORKS
+       ============================================ -->
+  <section id="data-flow" class="data-flow">
+    <div class="container">
+      <div class="data-flow-header reveal">
+        <div class="section-tag">
+          <span class="mono-label">How It Works</span>
+        </div>
+        <h2>From <span class="gradient-text">Raw Signals</span> to Insight</h2>
+        <p>MOSAIC transforms fragmented multimodal data into unified, actionable knowledge in four stages.</p>
+      </div>
+
+      <div class="pipeline-visual reveal reveal-delay-2">
+        <div class="pipeline-step">
+          <div class="step-number">01</div>
+          <div class="step-icon glass-icon">
+            <svg class="custom-icon"><use href="#icon-ingest"></use></svg>
+          </div>
+          <h4>Ingest</h4>
+          <p>Upload EEG, HRV, eye tracking, video, speech, and subjective reports from any source.</p>
+          <div class="pipeline-arrow">→</div>
+        </div>
+
+        <div class="pipeline-step">
+          <div class="step-number">02</div>
+          <div class="step-icon glass-icon">
+            <svg class="custom-icon"><use href="#icon-sync"></use></svg>
+          </div>
+          <h4>Align</h4>
+          <p>AI-powered cross-modal synchronization aligns all data streams to a shared timeline.</p>
+          <div class="pipeline-arrow">→</div>
+        </div>
+
+        <div class="pipeline-step">
+          <div class="step-number">03</div>
+          <div class="step-icon glass-icon">
+            <img src="assets/icons/brain.png" alt="Discover" class="custom-icon">
+          </div>
+          <h4>Discover</h4>
+          <p>Machine learning reveals hidden patterns, annotates events, and surfaces novel correlations.</p>
+          <div class="pipeline-arrow">→</div>
+        </div>
+
+        <div class="pipeline-step">
+          <div class="step-number">04</div>
+          <div class="step-icon glass-icon">
+            <svg class="custom-icon"><use href="#icon-chart"></use></svg>
+          </div>
+          <h4>Share</h4>
+          <p>Export results, train AI models, and contribute to the open-science repository.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       IMPACT / USE CASES
+       ============================================ -->
+  <section id="impact" class="impact">
+    <div class="container">
+      <div class="impact-header reveal">
+        <div class="section-tag">
+          <span class="mono-label">Impact Areas</span>
+        </div>
+        <h2>Transforming <span class="gradient-text">Research & Clinical Practice</span></h2>
+        <p>MOSAIC empowers breakthroughs across the entire spectrum of human-data sciences.</p>
+      </div>
+
+      <div class="impact-grid">
+        <div class="impact-item reveal reveal-delay-1">
+          <div class="impact-icon glass-icon">
+            <img src="assets/icons/brain.png" alt="Psychiatry" class="custom-icon">
+          </div>
+          <h4>Psychiatry & Mental Health</h4>
+          <p>Objective biomarkers for diagnosis, treatment tracking, and personalized therapeutic interventions.</p>
+        </div>
+
+        <div class="impact-item reveal reveal-delay-2">
+          <div class="impact-icon glass-icon">
+            <svg class="custom-icon"><use href="#icon-microscope"></use></svg>
+          </div>
+          <h4>Neuroscience</h4>
+          <p>Unparalleled multimodal datasets to explore brain-body-behavior dynamics beyond traditional paradigms.</p>
+        </div>
+
+        <div class="impact-item reveal reveal-delay-3">
+          <div class="impact-icon glass-icon">
+            <svg class="custom-icon"><use href="#icon-lightbulb"></use></svg>
+          </div>
+          <h4>Consciousness Studies</h4>
+          <p>First-person experiential data aligned with neural and physiological measures — advancing the science of
+            consciousness.</p>
+        </div>
+
+        <div class="impact-item reveal reveal-delay-4">
+          <div class="impact-icon glass-icon">
+            <svg class="custom-icon"><use href="#icon-hospital"></use></svg>
+          </div>
+          <h4>Clinical Innovation</h4>
+          <p>AI-powered tools for real-time patient monitoring, diagnostics, and neurotechnology development.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       TEAM SECTION
+       ============================================ -->
+  <section id="team" class="team">
+    <div class="container">
+      <div class="team-header reveal">
+        <div class="section-tag">
+          <span class="mono-label">Our Team</span>
+        </div>
+        <h2>World-Class <span class="gradient-text">Interdisciplinary Expertise</span></h2>
+        <p>MOSAIC brings together leaders from neuroscience, AI, engineering, clinical research, and ethics — united by
+          a shared mission.</p>
+      </div>
+
+      <div class="team-grid">
+        <div class="team-card reveal reveal-delay-1">
+          <div class="team-avatar">TV</div>
+          <h4>Dr. Teodora Vuković</h4>
+          <div class="team-role">Project Lead</div>
+          <div class="team-affiliation">Digital Society Initiative, University of Zurich</div>
+          <p>Leading the MOSAIC initiative at the intersection of AI, neuroscience, and open science.</p>
+        </div>
+
+        <div class="team-card reveal reveal-delay-2">
+          <div class="team-avatar glass-icon">
+            <img src="assets/icons/brain.png" alt="Brain" class="custom-icon">
+          </div>
+          <h4>Neuroscience Core</h4>
+          <div class="team-role">EEG · fNIRS · Neuroimaging</div>
+          <div class="team-affiliation">University of Zurich</div>
+          <p>Expert researchers in multimodal brain imaging, neural signal processing, and computational neuroscience.
+          </p>
+        </div>
+
+        <div class="team-card reveal reveal-delay-3">
+          <div class="team-avatar glass-icon">
+            <img src="assets/icons/robot.png" alt="AI" class="custom-icon">
+          </div>
+          <h4>AI & Engineering</h4>
+          <div class="team-role">Machine Learning · Infrastructure</div>
+          <div class="team-affiliation">University of Zurich</div>
+          <p>Building the AI models, cross-modal alignment engine, and scalable cloud infrastructure.</p>
+        </div>
+
+        <div class="team-card reveal reveal-delay-4">
+          <div class="team-avatar glass-icon">
+            <svg class="custom-icon"><use href="#icon-stethoscope"></use></svg>
+          </div>
+          <h4>Clinical Research</h4>
+          <div class="team-role">Psychiatry · Behavioral Health</div>
+          <div class="team-affiliation">University of Zurich</div>
+          <p>Translating platform capabilities into clinical decision support and diagnostic tools.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       PARTNERS
+       ============================================ -->
+  <section class="partners">
+    <div class="container">
+      <div class="partners-inner reveal">
+        <span class="mono-label">Institutional Partners & Collaborators</span>
+        <div class="partners-logos">
+          <div class="partner-logo">University of Zurich</div>
+          <div class="partner-logo">Digital Society Initiative</div>
+          <div class="partner-logo">UZH Institute of Psychology</div>
+          <div class="partner-logo">UZH Dept. of Informatics</div>
+          <div class="partner-logo">ETH Zurich</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       CTA / CONTACT
+       ============================================ -->
+  <section id="contact" class="cta">
+    <div class="container">
+      <div class="cta-content reveal">
+        <div class="section-tag">
+          <span class="mono-label">Get Involved</span>
+        </div>
+        <h2>Shape the Future of <span class="gradient-text">Human-Data Science</span></h2>
+        <p>
+          MOSAIC is building an open, global community of researchers, clinicians, engineers, and institutions. Whether
+          you want to contribute data, collaborate on research, or pilot the platform — we want to hear from you.
+        </p>
+
+        <div class="cta-actions">
+          <a href="#" class="btn-primary" data-modal="platform">
+            Launch Platform
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M7 17l9.2-9.2M17 17V7H7" />
+            </svg>
+          </a>
+          <a href="mailto:teodora.vukovic2@uzh.ch" class="btn-secondary">
+            Get in Touch
+          </a>
+        </div>
+
+        <div class="cta-contact">
+          <a href="mailto:teodora.vukovic2@uzh.ch">
+            <svg class="custom-icon" style="width:16px; height:16px; margin-right:8px;"><use href="#icon-mail"></use></svg> teodora.vukovic2@uzh.ch
+          </a>
+          <a href="https://www.dsi.uzh.ch" target="_blank" rel="noopener">
+            <svg class="custom-icon" style="width:16px; height:16px; margin-right:8px;"><use href="#icon-institution"></use></svg> Digital Society Initiative, UZH
+          </a>
+          <a href="https://maps.google.com/?q=Rämistrasse+69,+8001+Zurich" target="_blank" rel="noopener">
+            <svg class="custom-icon" style="width:16px; height:16px; margin-right:8px;"><use href="#icon-location"></use></svg> Rämistrasse 69, 8001 Zurich
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       FOOTER
+       ============================================ -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-brand">
+        <div class="logo-icon footer-logo">
+          <svg><use href="#logo-hex"></use></svg>
+        </div>
+        <div class="footer-info">
+          <strong>MOSAIC</strong> — Multimodal Open-Science AI-powered Integrative Computation<br>
+          <a href="https://www.dsi.uzh.ch" target="_blank" rel="noopener">Digital Society Initiative</a>, University of
+          Zurich &copy; 2026
+        </div>
+      </div>
+      <div class="footer-links">
+        <a href="#hero">Home</a>
+        <a href="#features">Platform</a>
+        <a href="#team">Team</a>
+        <a href="mailto:teodora.vukovic2@uzh.ch">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============================================
+       PLATFORM MODAL
+       ============================================ -->
+  <div class="modal-overlay" id="modal-overlay">
+    <div class="modal">
+      <h3>🚀 Platform Coming Soon</h3>
+      <p>
+        MOSAIC is currently in active development. We are building the world's first open-science multimodal data
+        platform.
+        <br><br>
+        Want early access? <a href="mailto:teodora.vukovic2@uzh.ch">Get in touch</a> to join our pilot program.
+      </p>
+      <button class="modal-close">Got It</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
